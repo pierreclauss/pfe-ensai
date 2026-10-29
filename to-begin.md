@@ -2,7 +2,7 @@ Equity portfolio construction and efficient diversification with
 geopolitical risks
 ================
 Pierre Clauss
-2025-2026
+2026-2027
 
 ## Foreword
 
@@ -48,12 +48,12 @@ library(tidyquant)
 (cac <- tq_get(
   "^FCHI",
   from = '1990-03-01',
-  to = "2025-09-30",
+  to = "2026-09-30",
   get = "stock.prices"
 ))
 ```
 
-    ## # A tibble: 9,183 × 8
+    ## # A tibble: 9,438 × 8
     ##    symbol date        open  high   low close volume adjusted
     ##    <chr>  <date>     <dbl> <dbl> <dbl> <dbl>  <dbl>    <dbl>
     ##  1 ^FCHI  1990-03-01  1836  1838  1827  1832      0     1832
@@ -66,7 +66,7 @@ library(tidyquant)
     ##  8 ^FCHI  1990-03-12  1917  1918  1912  1912      0     1912
     ##  9 ^FCHI  1990-03-13  1924  1924  1924  1924      0     1924
     ## 10 ^FCHI  1990-03-14  1919  1946  1919  1946      0     1946
-    ## # ℹ 9,173 more rows
+    ## # ℹ 9,428 more rows
 
 ``` r
 tail(cac)
@@ -75,12 +75,12 @@ tail(cac)
     ## # A tibble: 6 × 8
     ##   symbol date        open  high   low close   volume adjusted
     ##   <chr>  <date>     <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>
-    ## 1 ^FCHI  2025-09-22 7848. 7850. 7801. 7830. 42599900    7830.
-    ## 2 ^FCHI  2025-09-23 7868. 7919. 7857. 7872. 48991400    7872.
-    ## 3 ^FCHI  2025-09-24 7871. 7873. 7810. 7827. 52936900    7827.
-    ## 4 ^FCHI  2025-09-25 7798. 7820. 7760. 7795. 51878400    7795.
-    ## 5 ^FCHI  2025-09-26 7822. 7875. 7821. 7871. 52920700    7871.
-    ## 6 ^FCHI  2025-09-29 7899. 7901. 7870. 7881. 46221000    7881.
+    ## 1 ^FCHI  2026-09-22 8160. 8197. 8117. 8155. 63609100    8155.
+    ## 2 ^FCHI  2026-09-23 8190. 8200. 8112. 8123. 50598100    8123.
+    ## 3 ^FCHI  2026-09-24 8089. 8123. 8050. 8081. 58273700    8081.
+    ## 4 ^FCHI  2026-09-25 8134. 8136. 8057. 8078. 50628100    8078.
+    ## 5 ^FCHI  2026-09-28 8111. 8137. 8072. 8078. 48380800    8078.
+    ## 6 ^FCHI  2026-09-29 8086. 8107. 8024. 8036. 52890300    8036.
 
 ``` r
 # plot
@@ -128,12 +128,12 @@ tail(cac_monthly_returns)
     ## # A tibble: 6 × 2
     ##   date       cac.returns
     ##   <date>           <dbl>
-    ## 1 2025-04-30    -0.0253 
-    ## 2 2025-05-30     0.0208 
-    ## 3 2025-06-30    -0.0111 
-    ## 4 2025-07-31     0.0138 
-    ## 5 2025-08-29    -0.00876
-    ## 6 2025-09-29     0.0230
+    ## 1 2026-04-30     0.0381 
+    ## 2 2026-05-29     0.00844
+    ## 3 2026-06-30     0.0270 
+    ## 4 2026-07-31     0.0126 
+    ## 5 2026-08-31    -0.0206 
+    ## 6 2026-09-29    -0.0358
 
 We can see below, thanks to the package **DataExplorer**, a summary of
 the tidy observed data.
@@ -161,11 +161,11 @@ summary(cac_monthly_returns)
 
     ##       date             cac.returns       
     ##  Min.   :1990-03-30   Min.   :-0.174903  
-    ##  1st Qu.:1999-02-12   1st Qu.:-0.028071  
-    ##  Median :2007-12-31   Median : 0.009409  
-    ##  Mean   :2007-12-30   Mean   : 0.004809  
-    ##  3rd Qu.:2016-11-15   3rd Qu.: 0.037427  
-    ##  Max.   :2025-09-29   Max.   : 0.201189
+    ##  1st Qu.:1999-05-15   1st Qu.:-0.027311  
+    ##  Median :2008-06-30   Median : 0.009358  
+    ##  Mean   :2008-06-29   Mean   : 0.004740  
+    ##  3rd Qu.:2017-08-15   3rd Qu.: 0.037304  
+    ##  Max.   :2026-09-29   Max.   : 0.201189
 
 I can go deeper thanks to distribution graphics: the non-parametric
 (kernel method) estimation of the distribution and QQ-plots.
